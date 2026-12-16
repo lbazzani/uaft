@@ -49,7 +49,8 @@ RUN npm run build
 FROM node:24-bookworm-slim AS runner
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+# upgrade: la base può restare indietro di qualche patch Debian (glibc, util-linux, pam, zstd)
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
 ENV NODE_ENV=production
